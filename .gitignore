@@ -37,3 +37,9 @@ yarn-error.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# backup formatação
+venv/
+.venv/
+__pycache__/
+build/
