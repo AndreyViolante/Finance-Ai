@@ -12,7 +12,6 @@
     "@react-native/js-polyfills": "^0.85.3",
     "@react-navigation/bottom-tabs": "^6.6.1",
     "@react-navigation/native": "^6.1.18",
-    "axios": "^1.7.7",
     "dotenv": "^16.4.5",
     "expo": "~51.0.28",
     "expo-constants": "~16.0.2",
