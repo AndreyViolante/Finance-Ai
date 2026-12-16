@@ -14,14 +14,17 @@ const ALLOWED_SANTANDER_CARDS = SANTANDER_CARDS;
 
 // ─── Regex Patterns ───────────────────────────────────────────────────────────
 
+// Com separador de milhar (1.234 ou 1.234,56) ou sem (1234, 1234,56 ou 1234.56)
 const AMOUNT_REGEX =
-  /R\$\s*(\d{1,3}(?:\.\d{3})*(?:,\d{2})?|\d+(?:\.\d{2})?|\d+(?:,\d{2})?)/i;
+  /R\$\s*(\d{1,3}(?:\.\d{3})+(?:,\d{2})?|\d+(?:[.,]\d{2})?)/i;
+
+const THOUSANDS_REGEX = /^\d{1,3}(?:\.\d{3})+/;
 
 const MERCHANT_PATTERNS: RegExp[] = [
-  /(?:compra\s+(?:aprovada\s+)?(?:em|no|na|de))\s+([A-Z0-9 *.\-&']{3,40})(?:\s+(?:de\s+)?R\$|\.|\n|$)/i,
-  /(?:pagamento\s+(?:para|a))\s+([A-Z0-9 *.\-&']{3,40})(?:\s+R\$|\.|\n|$)/i,
-  /(?:debitado\s+em)\s+([A-Z0-9 *.\-&']{3,40})(?:\s+R\$|\.|\n|$)/i,
-  /^([A-Z][A-Z0-9 *]{2,30})\s*[-–]\s*R\$/i,
+  /(?:compra\s+(?:aprovada\s+)?(?:em|no|na|de))\s+([A-ZÀ-ÿ0-9 *.\-&']{3,40})(?:\s+(?:de\s+)?R\$|\.|\n|$)/i,
+  /(?:pagamento\s+(?:para|a))\s+([A-ZÀ-ÿ0-9 *.\-&']{3,40})(?:\s+R\$|\.|\n|$)/i,
+  /(?:debitado\s+em)\s+([A-ZÀ-ÿ0-9 *.\-&']{3,40})(?:\s+R\$|\.|\n|$)/i,
+  /^([A-ZÀ-ÿ][A-ZÀ-ÿ0-9 *]{2,30})\s*[-–]\s*R\$/i,
   /([A-Za-zÀ-ÿ0-9 *.\-&']{3,40})\s+R\$/i,
 ];
 
@@ -71,9 +74,8 @@ function extractAmount(text: string): number | null {
   if (!match) return null;
 
   let raw = match[1];
-  if (raw.includes(',')) {
-    raw = raw.replace(/\./g, '').replace(',', '.');
-  }
+  if (THOUSANDS_REGEX.test(raw)) raw = raw.replace(/\./g, '');
+  raw = raw.replace(',', '.');
 
   const value = parseFloat(raw);
   return isNaN(value) || value <= 0 ? null : value;
