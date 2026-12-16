@@ -1,18 +1,33 @@
 # 💰 FinanceAI
 
-Aplicativo Android de finanças pessoais que captura automaticamente gastos via notificações bancárias do Santander.
+Aplicativo Android de finanças pessoais que captura automaticamente gastos via notificações de apps de banco.
 
 ---
 
 ## ✨ Funcionalidades
 
-- **Captura automática** de gastos via notificações do Santander (cartões configurados no .env)
+- **Captura automática** de gastos via notificações de 11 bancos e carteiras (lista abaixo)
+- **Filtro por cartão** no Santander: só entram os finais configurados no `.env`
 - **Dashboard** com resumo financeiro: renda, despesas fixas, gastos no cartão e saldo livre
 - **Meta de economia** mensal com barra de progresso (verde / amarelo / vermelho)
 - **Extrato** com lista de gastos, edição e remoção
 - **Lançamento manual** de gastos como fallback
 - **Perfil** com renda mensal e despesas fixas recorrentes
 - **Armazenamento local** com MMKV — sem dados na nuvem
+
+---
+
+## 🏦 Bancos aceitos
+
+Nubank, Itaú, Bradesco, Banco do Brasil, Santander, Inter, C6 Bank, PicPay, Banco Original, Stone e PagBank.
+
+A lista fica em `BANK_PACKAGES`, no `FinanceNotificationService.java`. O filtro por final de cartão
+vale só para o Santander; nos demais, toda notificação de compra com valor em R$ é capturada.
+
+Limitação conhecida: quando a notificação traz o valor antes da loja ("Compra de R$ 10,00 em LOJA X"),
+o valor sai certo, mas o nome da loja não. Dá para corrigir no extrato.
+
+Notificações de mensagem de qualquer app que citem "R$" ou "reais" também chegam ao parser e podem virar gasto.
 
 ---
 
@@ -33,6 +48,7 @@ Aplicativo Android de finanças pessoais que captura automaticamente gastos via 
 | react-native-mmkv | 2.12.2 |
 | EAS Build | Cloud |
 | Android NotificationListenerService | Java |
+| Jest | 29 |
 
 ---
 
@@ -78,6 +94,13 @@ Instale o APK gerado no celular, escaneie o QR code com o Expo Go ou o Dev Clien
 npx expo start --tunnel
 ```
 
+### Testes
+
+```bash
+npm test           # testes do parser de notificações
+npm run ts:check   # checagem de tipos
+```
+
 ---
 
 ## 🔔 Permissão de Notificações
@@ -101,6 +124,7 @@ src/
   services/
     storage.ts            # MMKV — leitura/escrita local
     notificationParser.ts # Extrai valor e loja da notificação
+    __tests__/            # Testes do parser
   hooks/
     useNotificationListener.ts  # Bridge com módulo nativo
   types/
@@ -123,7 +147,6 @@ plugins/
 - Nenhuma chave de API no repositório
 - `.env` está no `.gitignore`
 - Dados ficam 100% no dispositivo (MMKV local)
-- Repositório privado
 
 ---
 

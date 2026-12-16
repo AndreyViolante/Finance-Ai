@@ -1,13 +1,13 @@
 # CLAUDE.md
 
 ## Objetivo
-App Android de finanças pessoais que captura gastos pelas notificações do Santander.
+App Android de finanças pessoais que captura gastos pelas notificações de apps de banco (filtro por cartão só no Santander).
 
 ## Stack
 Expo / React Native + TypeScript, react-native-mmkv, EAS.
 
 ## Como rodar
-`npm install`, `npx expo run:android` (dev client). Checagem: `npm run ts:check`.
+`npm install`, `npx expo run:android` (dev client). Checagem: `npm run ts:check`. Testes: `npm test`.
 
 ## Variáveis necessárias
 `EXPO_PUBLIC_SANTANDER_CARDS` (finais dos cartões, separados por vírgula) — ver `.env.example`.
